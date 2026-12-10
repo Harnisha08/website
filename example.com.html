@@ -1,0 +1,1943 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TALES OVER BEANS CAFE | Cozy Cafe &amp; Hangout in Juinagar, Navi Mumbai</title>
+
+  <!-- Google Fonts: Fraunces (warm editorial serif) & Inter (clean UI sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            espresso: '#231712',
+            roast: '#3B261E',
+            bean: '#5C3D2E',
+            cream: '#FAF6F0',
+            latte: '#F2EAE0',
+            sand: '#E4D8C8',
+            sage: '#4F6D58',
+            sageLight: '#E8EFEA',
+            terracotta: '#C45D3B',
+            terracottaDark: '#A3482A',
+            whatsapp: '#1FA855',
+            whatsappDark: '#168743'
+          },
+          fontFamily: {
+            display: ['Fraunces', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif']
+          },
+          boxShadow: {
+            cozy: '0 10px 30px -10px rgba(35, 23, 18, 0.12)',
+            float: '0 14px 34px -8px rgba(31, 168, 85, 0.42)'
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #FAF6F0;
+      color: #231712;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Fraunces', Georgia, serif;
+    }
+
+    /* Subtle custom scrollbar for horizontal category pills on desktop/mobile */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    @keyframes pulseGentle {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.03); }
+    }
+    .animate-pulse-gentle {
+      animation: pulseGentle 2.8s ease-in-out infinite;
+    }
+  </style>
+</head>
+
+<body class="bg-cream text-espresso antialiased selection:bg-terracotta/20 selection:text-espresso">
+
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-40 bg-cream/95 backdrop-blur-md border-b border-sand">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-18 flex items-center justify-between gap-3">
+      <a href="#top" class="flex items-center gap-2.5 group min-w-0">
+        <span class="w-9 h-9 rounded-full bg-roast text-cream flex items-center justify-center shrink-0 shadow-sm group-hover:bg-terracotta transition-colors">
+          <!-- Coffee Cup SVG -->
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17 8h1a4 4 0 110 8h-1M3 8h14v9a4 4 0 01-4 4H7a4 4 0 01-4-4V8zM6 2v3M10 2v3M14 2v3" />
+          </svg>
+        </span>
+        <div class="truncate">
+          <span class="font-display font-bold text-sm sm:text-base tracking-tight text-espresso block truncate">
+            TALES OVER BEANS CAFE
+          </span>
+          <span class="text-[11px] text-bean hidden sm:block">Juinagar, Navi Mumbai</span>
+        </div>
+      </a>
+
+      <!-- Desktop Links -->
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-bean">
+        <a href="#menu" class="hover:text-terracotta transition-colors">Menu</a>
+        <a href="#vibe" class="hover:text-terracotta transition-colors">Vibe &amp; Games</a>
+        <a href="#visit" class="hover:text-terracotta transition-colors">Visit Us</a>
+      </nav>
+
+      <!-- Header Right Actions: Cart Button & WhatsApp Quick Button -->
+      <div class="flex items-center gap-2 sm:gap-2.5 shrink-0">
+        <button
+          type="button"
+          onclick="openOrderDrawer()"
+          class="relative inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-latte hover:bg-sand text-espresso border border-sand text-xs sm:text-sm font-semibold transition-colors"
+          aria-label="Open WhatsApp Order Builder"
+        >
+          <svg class="w-4 h-4 text-terracotta" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+          </svg>
+          <span>Order List</span>
+          <span id="header-cart-count" class="ml-0.5 px-1.5 py-0.2 rounded-full bg-terracotta text-white text-xs font-bold">
+            0
+          </span>
+        </button>
+
+        <a
+          href="https://wa.me/919833535350?text=Hi%20Tales%20Over%20Beans%20Cafe!%20I%20would%20like%20to%20order%20/%20enquire."
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-whatsapp hover:bg-whatsappDark text-white text-xs sm:text-sm font-semibold shadow-sm transition-all"
+        >
+          <!-- WhatsApp Icon -->
+          <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20.52 3.48A11.82 11.82 0 0012.04 0C5.46 0 .1 5.36.1 11.94c0 2.1.55 4.16 1.6 5.97L0 24l6.26-1.64a11.9 11.9 0 005.78 1.47h.01c6.58 0 11.94-5.36 11.94-11.94 0-3.19-1.24-6.19-3.47-8.41zm-8.47 18.34h-.01a9.9 9.9 0 01-5.05-1.38l-.36-.21-3.72.97.99-3.63-.24-.37a9.87 9.87 0 01-1.52-5.28C2.14 6.48 6.58 2.04 12.05 2.04c2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 012.9 7c0 5.47-4.44 9.88-9.9 9.88zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.05 1.02-1.05 2.5s1.07 2.9 1.22 3.1c.15.2 2.11 3.22 5.11 4.52.71.31 1.27.49 1.7.63.72.23 1.37.2 1.89.12.58-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35z"/>
+          </svg>
+          <span class="hidden sm:inline">WhatsApp</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="top" class="relative overflow-hidden bg-gradient-to-b from-latte via-cream to-cream pt-8 pb-14 sm:pt-12 sm:pb-20 border-b border-sand/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+
+        <!-- Hero Left Content -->
+        <div class="lg:col-span-7 space-y-5">
+          <!-- Rating & Price Chips -->
+          <div class="flex flex-wrap items-center gap-2.5">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-sand text-xs sm:text-sm font-semibold text-espresso shadow-2xs">
+              <span class="text-amber-500">★</span>
+              <span>4.5</span>
+              <span class="text-bean font-normal">(794 reviews)</span>
+            </span>
+            <span class="inline-flex items-center px-3 py-1 rounded-full bg-sageLight text-sage border border-sage/20 text-xs sm:text-sm font-semibold">
+              ₹200–400 per person
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-sand text-xs sm:text-sm font-medium text-sage">
+              <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+              Open daily · 9:30 AM – 11:30 PM
+            </span>
+          </div>
+
+          <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-espresso leading-[1.1]">
+            TALES OVER BEANS CAFE
+          </h1>
+
+          <p class="text-base sm:text-lg text-bean max-w-2xl leading-relaxed">
+            Your laid-back corner in <strong class="text-espresso font-semibold">Juinagar, Navi Mumbai</strong> for freshly brewed coffee, coolers, loaded platters, sizzlers, comfort mains, and board games—whether you’re catching up with friends, working on your laptop, or ordering from home.
+          </p>
+
+          <!-- Address & Hours Summary Card -->
+          <div class="p-4 rounded-2xl bg-white/90 border border-sand shadow-2xs space-y-1.5 text-sm">
+            <p class="flex items-start gap-2 text-espresso font-medium">
+              <svg class="w-4 h-4 text-terracotta shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+              </svg>
+              <span>Shop no.8/9, Vasundhara Heights, Plot-no-5, Sector 11, Juinagar, Navi Mumbai, Maharashtra 400705</span>
+            </p>
+            <p class="flex flex-wrap items-center gap-x-4 gap-y-1 text-bean pl-6 text-xs sm:text-sm">
+              <span><strong>Hours:</strong> Open daily · Closes 11:30 PM</span>
+              <span><strong>Phone / WhatsApp:</strong> <a href="tel:+919833535350" class="underline hover:text-espresso">+91 98335 35350</a></span>
+            </p>
+          </div>
+
+          <!-- Primary CTAs -->
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-1">
+            <a
+              href="https://wa.me/919833535350?text=Hello%20Tales%20Over%20Beans%20Cafe!%20I%20would%20like%20to%20order%20food/drinks%20or%20book%20a%20table."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="animate-pulse-gentle inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-2xl bg-whatsapp hover:bg-whatsappDark text-white font-semibold text-base shadow-float transition-all"
+            >
+              <svg class="w-5 h-5 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M20.52 3.48A11.82 11.82 0 0012.04 0C5.46 0 .1 5.36.1 11.94c0 2.1.55 4.16 1.6 5.97L0 24l6.26-1.64a11.9 11.9 0 005.78 1.47h.01c6.58 0 11.94-5.36 11.94-11.94 0-3.19-1.24-6.19-3.47-8.41zm-8.47 18.34h-.01a9.9 9.9 0 01-5.05-1.38l-.36-.21-3.72.97.99-3.63-.24-.37a9.87 9.87 0 01-1.52-5.28C2.14 6.48 6.58 2.04 12.05 2.04c2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 012.9 7c0 5.47-4.44 9.88-9.9 9.88zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.05 1.02-1.05 2.5s1.07 2.9 1.22 3.1c.15.2 2.11 3.22 5.11 4.52.71.31 1.27.49 1.7.63.72.23 1.37.2 1.89.12.58-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35z"/>
+              </svg>
+              <span>Order / Book on WhatsApp</span>
+            </a>
+
+            <a
+              href="#menu"
+              class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-roast hover:bg-espresso text-cream font-semibold text-base transition-colors"
+            >
+              <span>Explore Menu</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Hero Right Visual Card (Cozy Cafe Illustration / Highlights) -->
+        <div class="lg:col-span-5">
+          <div class="rounded-3xl bg-roast text-cream p-6 sm:p-8 shadow-cozy relative overflow-hidden">
+            <!-- Decorative warm glow -->
+            <div class="w-44 h-44 rounded-full bg-terracotta/25 blur-2xl absolute -top-10 -right-10 pointer-events-none"></div>
+            <div class="w-40 h-40 rounded-full bg-amber-400/15 blur-2xl absolute -bottom-10 -left-10 pointer-events-none"></div>
+
+            <div class="relative space-y-5">
+              <div class="flex items-center justify-between">
+                <span class="px-3 py-1 rounded-full bg-white/10 text-xs font-medium tracking-wide uppercase text-amber-200">
+                  Juinagar's Cozy Spot
+                </span>
+                <span class="text-xs text-cream/80">Dine-in · Takeaway · Delivery</span>
+              </div>
+
+              <div class="py-4 px-5 rounded-2xl bg-espresso/70 border border-white/10 space-y-3">
+                <div class="flex items-center gap-3">
+                  <span class="text-2xl" aria-hidden="true">☕</span>
+                  <div>
+                    <p class="font-display font-semibold text-base text-white">Coffees, Frappes &amp; Coolers</p>
+                    <p class="text-xs text-cream/75">From ₹129 Ghar Guti Tea &amp; Doppio to Brownie Frappes &amp; Mojitos</p>
+                  </div>
+                </div>
+                <div class="flex items-center gap-3">
+                  <span class="text-2xl" aria-hidden="true">🎲</span>
+                  <div>
+                    <p class="font-display font-semibold text-base text-white">Board Games &amp; Group Platters</p>
+                    <p class="text-xs text-cream/75">Loaded Nachos, Veg/Non-Veg &amp; Chinese Platters made for sharing</p>
+                  </div>
+                </div>
+                <div class="flex items-center gap-3">
+                  <span class="text-2xl" aria-hidden="true">🍳</span>
+                  <div>
+                    <p class="font-display font-semibold text-base text-white">All-Day Comfort &amp; Mains</p>
+                    <p class="text-xs text-cream/75">English Breakfasts, Maggi, Sizzlers, Pasta, Pizza &amp; Indian Mains</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap gap-2 pt-1">
+                <a
+                  href="https://wa.me/919833535350?text=Hi%20Tales%20Over%20Beans%20Cafe!%20Can%20I%20check%20table%20/%20board%20game%20availability?"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="flex-1 text-center py-2.5 px-3 rounded-xl bg-white/10 hover:bg-white/20 text-xs sm:text-sm font-medium transition-colors"
+                >
+                  🎲 Book Board Games / Table
+                </a>
+                <button
+                  type="button"
+                  onclick="openOrderDrawer()"
+                  class="flex-1 text-center py-2.5 px-3 rounded-xl bg-terracotta hover:bg-terracottaDark text-white text-xs sm:text-sm font-semibold transition-colors"
+                >
+                  🛒 Build WhatsApp Order
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Vibe & Amenities Strip -->
+  <section id="vibe" class="py-10 sm:py-12 bg-latte/60 border-b border-sand">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-6">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-terracotta">Why Hang Out Here</span>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-espresso mt-0.5">
+            Warm Corners, Board Games &amp; Easy Comforts
+          </h2>
+        </div>
+        <p class="text-sm text-bean">Open until 11:30 PM every day in Sector 11, Juinagar</p>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4">
+        <div class="p-4 rounded-2xl bg-white border border-sand shadow-2xs">
+          <div class="text-xl mb-1.5" aria-hidden="true">🎲</div>
+          <h3 class="font-semibold text-sm text-espresso">Board Games</h3>
+          <p class="text-xs text-bean mt-0.5">Fun group sessions &amp; casual hangouts</p>
+        </div>
+        <div class="p-4 rounded-2xl bg-white border border-sand shadow-2xs">
+          <div class="text-xl mb-1.5" aria-hidden="true">💻</div>
+          <h3 class="font-semibold text-sm text-espresso">Laptop Friendly</h3>
+          <p class="text-xs text-bean mt-0.5">Free Wi-Fi &amp; relaxed seating</p>
+        </div>
+        <div class="p-4 rounded-2xl bg-white border border-sand shadow-2xs">
+          <div class="text-xl mb-1.5" aria-hidden="true">🌿</div>
+          <h3 class="font-semibold text-sm text-espresso">Dine-In &amp; Outdoor</h3>
+          <p class="text-xs text-bean mt-0.5">Cozy indoor &amp; open-air options</p>
+        </div>
+        <div class="p-4 rounded-2xl bg-white border border-sand shadow-2xs">
+          <div class="text-xl mb-1.5" aria-hidden="true">🛍️</div>
+          <h3 class="font-semibold text-sm text-espresso">Takeaway &amp; Delivery</h3>
+          <p class="text-xs text-bean mt-0.5">Quick WhatsApp order &amp; pickup</p>
+        </div>
+        <div class="p-4 rounded-2xl bg-white border border-sand shadow-2xs">
+          <div class="text-xl mb-1.5" aria-hidden="true">♿</div>
+          <h3 class="font-semibold text-sm text-espresso">Wheelchair Ready</h3>
+          <p class="text-xs text-bean mt-0.5">Accessible entry &amp; welcoming space</p>
+        </div>
+        <div class="p-4 rounded-2xl bg-white border border-sand shadow-2xs">
+          <div class="text-xl mb-1.5" aria-hidden="true">🅿️</div>
+          <h3 class="font-semibold text-sm text-espresso">Free Parking</h3>
+          <p class="text-xs text-bean mt-0.5">Convenient parking nearby</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Full Interactive Menu Section -->
+  <section id="menu" class="py-12 sm:py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Menu Header -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-terracotta">Complete Cafe Menu</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-espresso mt-1">
+            Freshly Made to Order
+          </h2>
+          <p class="text-sm sm:text-base text-bean mt-1">
+            Tap <strong class="text-espresso">+ Add</strong> on any dish or drink to build your WhatsApp order list.
+          </p>
+        </div>
+
+        <!-- Search & Dietary Filter Controls -->
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full md:w-auto">
+          <!-- Search Input -->
+          <div class="relative flex-1 sm:w-64">
+            <input
+              id="menu-search"
+              type="search"
+              placeholder="Search dishes, coffee, pasta..."
+              aria-label="Search menu items"
+              class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white border border-sand text-sm text-espresso placeholder:text-bean/60 focus:outline-none focus:ring-2 focus:ring-terracotta/40 focus:border-terracotta"
+            />
+            <svg class="w-4 h-4 text-bean/70 absolute left-3.5 top-3" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z" />
+            </svg>
+          </div>
+
+          <!-- Dietary Filter Segmented Buttons -->
+          <div class="inline-flex rounded-xl bg-latte p-1 border border-sand shrink-0" role="group" aria-label="Dietary filter">
+            <button
+              type="button"
+              data-diet="all"
+              onclick="setDietFilter('all')"
+              class="diet-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-roast text-cream transition-all"
+            >
+              All
+            </button>
+            <button
+              type="button"
+              data-diet="veg"
+              onclick="setDietFilter('veg')"
+              class="diet-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-bean hover:text-espresso transition-all inline-flex items-center gap-1.5"
+            >
+              <span class="w-2.5 h-2.5 rounded-xs border border-emerald-700 flex items-center justify-center">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-700"></span>
+              </span>
+              Vegetarian Only
+            </button>
+            <button
+              type="button"
+              data-diet="non-veg"
+              onclick="setDietFilter('non-veg')"
+              class="diet-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-bean hover:text-espresso transition-all inline-flex items-center gap-1.5"
+            >
+              <span class="w-2.5 h-2.5 rounded-xs border border-terracotta flex items-center justify-center">
+                <span class="w-1.5 h-1.5 rounded-full bg-terracotta"></span>
+              </span>
+              Non-Veg / Egg
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Category Pill Navigation -->
+      <div class="sticky top-16 sm:top-18 z-30 bg-cream/95 backdrop-blur-md py-3 -mx-4 px-4 sm:mx-0 sm:px-0 border-b border-sand/70 mb-8">
+        <div id="category-tabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">
+          <!-- Populated via JS -->
+        </div>
+      </div>
+
+      <!-- Active Menu Stats Bar -->
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-6 text-xs sm:text-sm text-bean">
+        <p id="menu-result-count">Showing all menu items</p>
+        <button
+          type="button"
+          id="reset-filters-btn"
+          onclick="resetMenuFilters()"
+          class="hidden text-terracotta hover:underline font-semibold"
+        >
+          Clear search &amp; filters
+        </button>
+      </div>
+
+      <!-- Menu Categories Container -->
+      <div id="menu-container" class="space-y-12">
+        <!-- Populated via JS -->
+      </div>
+
+      <!-- Empty State -->
+      <div id="menu-empty-state" class="hidden text-center py-16 px-4 rounded-3xl bg-white border border-sand">
+        <div class="text-4xl mb-3" aria-hidden="true">☕</div>
+        <h3 class="font-display text-xl font-bold text-espresso">No matching items found</h3>
+        <p class="text-sm text-bean mt-1 max-w-md mx-auto">
+          Try clearing your search keyword or switching between All, Vegetarian Only, and Non-Veg / Egg filters.
+        </p>
+        <button
+          type="button"
+          onclick="resetMenuFilters()"
+          class="mt-4 px-5 py-2.5 rounded-xl bg-roast text-cream text-sm font-semibold hover:bg-espresso transition-colors"
+        >
+          Show Full Menu
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Location & Visit Section -->
+  <section id="visit" class="py-12 sm:py-16 bg-latte border-t border-sand">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+
+        <!-- Left: Address, Hours, Contact & Actions -->
+        <div class="lg:col-span-6 rounded-3xl bg-white border border-sand p-6 sm:p-8 shadow-2xs flex flex-col justify-between space-y-6">
+          <div class="space-y-5">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-terracotta">Visit &amp; Connect</span>
+              <h2 class="font-display text-2xl sm:text-3xl font-bold text-espresso mt-1">
+                Find Us in Juinagar, Navi Mumbai
+              </h2>
+            </div>
+
+            <div class="space-y-4 text-sm sm:text-base">
+              <div class="flex items-start gap-3">
+                <span class="w-9 h-9 rounded-xl bg-latte text-roast flex items-center justify-center shrink-0 mt-0.5">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                  </svg>
+                </span>
+                <div>
+                  <p class="font-semibold text-espresso">Address</p>
+                  <p id="cafe-address-text" class="text-bean mt-0.5">
+                    Shop no.8/9, Vasundhara Heights, Plot-no-5, Sector 11, Juinagar, Navi Mumbai, Maharashtra 400705
+                  </p>
+                  <button
+                    type="button"
+                    onclick="copyCafeAddress()"
+                    class="mt-2 inline-flex items-center gap-1.5 text-xs font-semibold text-terracotta hover:text-terracottaDark bg-terracotta/10 hover:bg-terracotta/15 px-3 py-1.5 rounded-lg transition-colors"
+                  >
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                    </svg>
+                    <span id="copy-address-label">Copy Address</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-3">
+                <span class="w-9 h-9 rounded-xl bg-latte text-roast flex items-center justify-center shrink-0 mt-0.5">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                </span>
+                <div>
+                  <p class="font-semibold text-espresso">Opening Hours</p>
+                  <p class="text-bean mt-0.5">Open daily · 9:30 AM – 11:30 PM (Closes 11:30 PM)</p>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-3">
+                <span class="w-9 h-9 rounded-xl bg-latte text-roast flex items-center justify-center shrink-0 mt-0.5">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                  </svg>
+                </span>
+                <div>
+                  <p class="font-semibold text-espresso">Phone &amp; WhatsApp</p>
+                  <a href="tel:+919833535350" class="text-bean hover:text-espresso underline mt-0.5 inline-block">
+                    +91 98335 35350
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-3 pt-2 border-t border-sand">
+            <a
+              href="https://www.google.com/maps/search/?api=1&query=TALES+OVER+BEANS+CAFE+Vasundhara+Heights+Sector+11+Juinagar+Navi+Mumbai+400705"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-roast hover:bg-espresso text-cream font-semibold text-sm transition-colors"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+              </svg>
+              <span>Open in Google Maps</span>
+            </a>
+
+            <a
+              href="https://wa.me/919833535350?text=Hi%20Tales%20Over%20Beans%20Cafe!%20I%20need%20directions%20/%20info%20for%20visiting."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-whatsapp hover:bg-whatsappDark text-white font-semibold text-sm transition-colors"
+            >
+              <span>Chat on WhatsApp</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right: Interactive Map Preview Card -->
+        <div class="lg:col-span-6 rounded-3xl bg-white border border-sand overflow-hidden shadow-2xs flex flex-col">
+          <div class="relative flex-1 min-h-[280px] sm:min-h-[340px] bg-sand/50">
+            <iframe
+              title="TALES OVER BEANS CAFE Location Map in Juinagar, Navi Mumbai"
+              class="w-full h-full min-h-[280px] sm:min-h-[340px] border-0"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://maps.google.com/maps?q=Vasundhara%20Heights%20Sector%2011%20Juinagar%20Navi%20Mumbai%20400705&t=&z=16&ie=UTF8&iwloc=&output=embed"
+            ></iframe>
+          </div>
+          <div class="px-5 py-3.5 bg-cream border-t border-sand flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm text-bean">
+            <span><strong>Avg. Cost:</strong> ₹200–400 · <strong>Rating:</strong> ★ 4.5 (794)</span>
+            <a
+              href="https://www.google.com/maps/search/?api=1&query=TALES+OVER+BEANS+CAFE+Vasundhara+Heights+Sector+11+Juinagar+Navi+Mumbai+400705"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="font-semibold text-terracotta hover:underline"
+            >
+              Get Directions →
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-roast text-cream/90 py-8 pb-24 sm:pb-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left text-sm">
+      <div>
+        <p class="font-display font-bold text-white text-base">TALES OVER BEANS CAFE</p>
+        <p class="text-xs text-cream/70 mt-0.5">
+          Shop no.8/9, Vasundhara Heights, Plot-no-5, Sector 11, Juinagar, Navi Mumbai 400705 · +91 98335 35350
+        </p>
+      </div>
+      <div class="flex items-center gap-4 text-xs text-cream/80">
+        <a href="#menu" class="hover:text-white underline">Menu</a>
+        <a href="#visit" class="hover:text-white underline">Location</a>
+        <a
+          href="https://wa.me/919833535350"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="px-3.5 py-2 rounded-full bg-whatsapp hover:bg-whatsappDark text-white font-semibold no-underline transition-colors"
+        >
+          WhatsApp +91 98335 35350
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Sticky Bottom Bar / WhatsApp Button -->
+  <div class="fixed bottom-4 right-4 left-4 sm:left-auto z-40 flex items-center justify-between sm:justify-end gap-2.5 pointer-events-none">
+    <!-- Mobile Order List Bar -->
+    <button
+      type="button"
+      onclick="openOrderDrawer()"
+      class="pointer-events-auto sm:hidden flex-1 flex items-center justify-between px-4 py-3 rounded-2xl bg-roast text-white shadow-cozy border border-white/15 text-sm font-semibold"
+    >
+      <span class="inline-flex items-center gap-2">
+        <span>🛒 WhatsApp Order</span>
+        <span id="mobile-cart-badge" class="px-2 py-0.5 rounded-full bg-terracotta text-xs font-bold">0</span>
+      </span>
+      <span id="mobile-cart-total" class="font-bold text-amber-200">₹0</span>
+    </button>
+
+    <!-- Desktop Order Builder Trigger -->
+    <button
+      type="button"
+      onclick="openOrderDrawer()"
+      class="pointer-events-auto hidden sm:inline-flex items-center gap-2 px-4 py-3.5 rounded-full bg-roast hover:bg-espresso text-white shadow-cozy border border-white/15 text-sm font-semibold transition-all"
+    >
+      <span>🛒 Order List</span>
+      <span id="desktop-cart-badge" class="px-2 py-0.5 rounded-full bg-terracotta text-xs font-bold">0</span>
+      <span id="desktop-cart-total" class="text-amber-200 font-bold">₹0</span>
+    </button>
+
+    <!-- Floating WhatsApp Quick Chat Button -->
+    <a
+      href="https://wa.me/919833535350?text=Hi%20Tales%20Over%20Beans%20Cafe!%20I%20would%20like%20to%20place%20an%20order%20or%20enquire."
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Chat with TALES OVER BEANS CAFE on WhatsApp"
+      class="pointer-events-auto inline-flex items-center justify-center gap-2 px-4 sm:px-5 py-3.5 rounded-full bg-whatsapp hover:bg-whatsappDark text-white font-semibold text-sm shadow-float transition-transform hover:-translate-y-0.5 shrink-0"
+    >
+      <svg class="w-5 h-5 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M20.52 3.48A11.82 11.82 0 0012.04 0C5.46 0 .1 5.36.1 11.94c0 2.1.55 4.16 1.6 5.97L0 24l6.26-1.64a11.9 11.9 0 005.78 1.47h.01c6.58 0 11.94-5.36 11.94-11.94 0-3.19-1.24-6.19-3.47-8.41zm-8.47 18.34h-.01a9.9 9.9 0 01-5.05-1.38l-.36-.21-3.72.97.99-3.63-.24-.37a9.87 9.87 0 01-1.52-5.28C2.14 6.48 6.58 2.04 12.05 2.04c2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 012.9 7c0 5.47-4.44 9.88-9.9 9.88zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.05 1.02-1.05 2.5s1.07 2.9 1.22 3.1c.15.2 2.11 3.22 5.11 4.52.71.31 1.27.49 1.7.63.72.23 1.37.2 1.89.12.58-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35z"/>
+      </svg>
+      <span class="hidden sm:inline">WhatsApp</span>
+    </a>
+  </div>
+
+  <!-- WhatsApp Order Builder Slide-Over Drawer -->
+  <div id="order-drawer-backdrop" class="fixed inset-0 z-50 hidden bg-espresso/60 backdrop-blur-xs" onclick="closeOrderDrawer()"></div>
+  <aside
+    id="order-drawer"
+    aria-label="WhatsApp Order Builder"
+    class="fixed top-0 right-0 bottom-0 z-50 w-full max-w-md bg-cream border-l border-sand shadow-2xl translate-x-full transition-transform duration-300 flex flex-col"
+  >
+    <!-- Drawer Header -->
+    <div class="px-5 py-4 bg-latte border-b border-sand flex items-center justify-between">
+      <div>
+        <h3 class="font-display font-bold text-lg text-espresso">WhatsApp Order Builder</h3>
+        <p class="text-xs text-bean">Send directly to +91 98335 35350</p>
+      </div>
+      <button
+        type="button"
+        onclick="closeOrderDrawer()"
+        aria-label="Close order builder"
+        class="w-9 h-9 rounded-full bg-white hover:bg-sand text-espresso flex items-center justify-center border border-sand transition-colors"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Drawer Body -->
+    <div class="flex-1 overflow-y-auto p-5 space-y-5">
+      <!-- Selected Items List -->
+      <div id="cart-items-list" class="space-y-2.5">
+        <!-- Populated via JS -->
+      </div>
+
+      <!-- Order Type & Customer Note -->
+      <div class="p-4 rounded-2xl bg-white border border-sand space-y-3">
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-bean mb-1.5">
+            Order / Visit Type
+          </label>
+          <div class="grid grid-cols-3 gap-2 text-xs font-semibold">
+            <button
+              type="button"
+              data-mode="Takeaway"
+              onclick="setOrderMode('Takeaway')"
+              class="order-mode-btn py-2 px-2 rounded-xl bg-roast text-cream text-center transition-colors"
+            >
+              Takeaway
+            </button>
+            <button
+              type="button"
+              data-mode="Delivery"
+              onclick="setOrderMode('Delivery')"
+              class="order-mode-btn py-2 px-2 rounded-xl bg-latte text-bean hover:text-espresso text-center transition-colors"
+            >
+              Delivery
+            </button>
+            <button
+              type="button"
+              data-mode="Dine-in / Games"
+              onclick="setOrderMode('Dine-in / Games')"
+              class="order-mode-btn py-2 px-2 rounded-xl bg-latte text-bean hover:text-espresso text-center transition-colors"
+            >
+              Dine-in
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <label for="customer-note" class="block text-xs font-semibold uppercase tracking-wider text-bean mb-1.5">
+            Notes (Optional — Spice level, table/board game request, address)
+          </label>
+          <textarea
+            id="customer-note"
+            rows="2"
+            oninput="updateMessagePreview()"
+            placeholder="e.g., Less spicy, table for 3 with board games..."
+            class="w-full px-3 py-2 rounded-xl bg-cream border border-sand text-sm text-espresso placeholder:text-bean/60 focus:outline-none focus:ring-2 focus:ring-terracotta/40"
+          ></textarea>
+        </div>
+      </div>
+
+      <!-- Editable WhatsApp Message Preview -->
+      <div class="p-4 rounded-2xl bg-latte/80 border border-sand space-y-2">
+        <div class="flex items-center justify-between">
+          <label for="whatsapp-message-preview" class="text-xs font-semibold uppercase tracking-wider text-bean">
+            WhatsApp Message Preview (Editable)
+          </label>
+          <button
+            type="button"
+            onclick="copyOrderMessage()"
+            class="text-xs font-semibold text-terracotta hover:underline"
+          >
+            <span id="copy-msg-label">Copy Text</span>
+          </button>
+        </div>
+        <textarea
+          id="whatsapp-message-preview"
+          rows="7"
+          class="w-full p-3 rounded-xl bg-white border border-sand text-xs sm:text-sm text-espresso font-mono leading-relaxed focus:outline-none focus:ring-2 focus:ring-terracotta/40"
+        ></textarea>
+      </div>
+    </div>
+
+    <!-- Drawer Footer -->
+    <div class="p-5 bg-white border-t border-sand space-y-3">
+      <div class="flex items-center justify-between text-sm">
+        <span class="text-bean font-medium">Estimated Subtotal</span>
+        <span id="drawer-subtotal" class="font-display font-bold text-xl text-espresso">₹0</span>
+      </div>
+
+      <div class="flex items-center gap-2.5">
+        <button
+          type="button"
+          onclick="clearCart()"
+          class="px-4 py-3 rounded-xl bg-latte hover:bg-sand text-bean hover:text-espresso text-sm font-semibold transition-colors"
+        >
+          Clear
+        </button>
+        <button
+          type="button"
+          onclick="sendOrderOnWhatsApp()"
+          class="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-whatsapp hover:bg-whatsappDark text-white font-semibold text-sm shadow-sm transition-colors"
+        >
+          <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20.52 3.48A11.82 11.82 0 0012.04 0C5.46 0 .1 5.36.1 11.94c0 2.1.55 4.16 1.6 5.97L0 24l6.26-1.64a11.9 11.9 0 005.78 1.47h.01c6.58 0 11.94-5.36 11.94-11.94 0-3.19-1.24-6.19-3.47-8.41zm-8.47 18.34h-.01a9.9 9.9 0 01-5.05-1.38l-.36-.21-3.72.97.99-3.63-.24-.37a9.87 9.87 0 01-1.52-5.28C2.14 6.48 6.58 2.04 12.05 2.04c2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 012.9 7c0 5.47-4.44 9.88-9.9 9.88zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.05 1.02-1.05 2.5s1.07 2.9 1.22 3.1c.15.2 2.11 3.22 5.11 4.52.71.31 1.27.49 1.7.63.72.23 1.37.2 1.89.12.58-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35z"/>
+          </svg>
+          <span>Send Order on WhatsApp</span>
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Toast Notification Banner (No alert() used anywhere) -->
+  <div
+    id="toast-banner"
+    role="status"
+    aria-live="polite"
+    class="fixed top-20 right-4 z-50 hidden max-w-sm px-4 py-3 rounded-2xl bg-espresso text-cream text-xs sm:text-sm font-medium shadow-cozy border border-white/15"
+  >
+    <span id="toast-text"></span>
+  </div>
+
+  <script>
+    /**
+     * Complete Cafe Menu Data for TALES OVER BEANS CAFE
+     * Diet types: 'veg' | 'non-veg' (includes egg / chicken / fish / crab / sausages / salami)
+     */
+    const MENU_CATEGORIES = [
+      {
+        id: 'salad',
+        name: 'Salad',
+        items: [
+          { id: 'sal-1', name: 'Healthy Exotic Chicken Salad', price: 299, diet: 'non-veg' },
+          { id: 'sal-2', name: 'Healthy Exotic Veg Salad', price: 299, diet: 'veg' },
+          { id: 'sal-3', name: 'Roasted Paneer Salad', price: 269, diet: 'veg' }
+        ]
+      },
+      {
+        id: 'traditional-breakfast',
+        name: 'Traditional Breakfast',
+        items: [
+          { id: 'brk-1', name: 'Baked Beans', price: 59, diet: 'veg' },
+          {
+            id: 'brk-2',
+            name: 'English Breakfast Non-Veg',
+            price: 479,
+            diet: 'non-veg',
+            desc: 'Sunny Side Up Or Masala Omelette, Chicken Sausages, Chicken Salami, Bake Beans, Hash Brown Served With 2 Brown Breads'
+          },
+          {
+            id: 'brk-3',
+            name: 'English Breakfast Veg',
+            price: 442,
+            diet: 'veg',
+            desc: 'Sautted Paneer , Sautted Mushroom, Bake Beans, Hash Brown Served With 2 Brown Breads'
+          },
+          { id: 'brk-4', name: 'Healthy Masala Oats Chilla', price: 229, diet: 'veg' }
+        ]
+      },
+      {
+        id: 'omelette',
+        name: 'Omelette',
+        items: [
+          { id: 'oml-1', name: 'Australian Half Fry Bhurji', price: 239, diet: 'non-veg' },
+          { id: 'oml-2', name: 'Classic Egg Bhurji', price: 199, diet: 'non-veg' },
+          { id: 'oml-3', name: 'Extra Bread', price: 29, diet: 'veg' },
+          { id: 'oml-4', name: 'Healthy Boil Egg Bhurji', price: 219, diet: 'non-veg' },
+          { id: 'oml-5', name: 'Masala Omelette', price: 199, diet: 'non-veg', desc: 'Served with brown bread (1 piece).' },
+          { id: 'oml-6', name: 'Plain Omelette', price: 179, diet: 'non-veg', desc: 'Served with brown bread (1 piece).' },
+          { id: 'oml-7', name: 'Scrambled Eggs', price: 179, diet: 'non-veg', desc: 'Served with brown bread (1 piece).' },
+          { id: 'oml-8', name: 'Spicy Masala Egg Bhurji', price: 219, diet: 'non-veg' },
+          { id: 'oml-9', name: 'Stuffed Chicken Cheese Omelette', price: 299, diet: 'non-veg', desc: 'Served with brown bread (1 piece).' },
+          { id: 'oml-10', name: 'Stuffed Mushroom Cheese Omelette', price: 269, diet: 'non-veg', desc: 'Served with brown bread (1 piece).' },
+          { id: 'oml-11', name: 'Sunny Side Up', price: 179, diet: 'non-veg', desc: 'Served with brown bread (1 piece).' },
+          { id: 'oml-12', name: 'Three Egg White Chicken Omelette', price: 309, diet: 'non-veg', desc: 'Served with brown bread (1 piece).' },
+          { id: 'oml-13', name: 'Three Egg White Veggies Omelette', price: 309, diet: 'non-veg', desc: 'Served with brown bread (1 piece).' }
+        ]
+      },
+      {
+        id: 'grilled-sandwich',
+        name: 'Grilled Sandwich',
+        items: [
+          { id: 'snd-1', name: 'Bbq Chicken Sandwich', price: 339, diet: 'non-veg', desc: 'Prepared with brown bread.' },
+          { id: 'snd-2', name: 'Bbq Mushroom Sandwich', price: 309, diet: 'veg', desc: 'Prepared with brown bread.' },
+          { id: 'snd-3', name: 'Bombay Masala Chicken Sandwich', price: 339, diet: 'non-veg', desc: 'Prepared with brown bread.' },
+          { id: 'snd-4', name: 'Bombay Masala Veg Sandwich', price: 279, diet: 'veg', desc: 'Prepared with brown bread.' },
+          { id: 'snd-5', name: 'Cheese Lover Sandwich', price: 259, diet: 'veg', desc: 'Prepared with brown bread.' },
+          { id: 'snd-6', name: 'Chicken Lover Sandwich', price: 399, diet: 'non-veg', desc: 'Prepared with brown bread.' },
+          { id: 'snd-7', name: 'Chicken Tikka Sandwich', price: 359, diet: 'non-veg', desc: 'Prepared with brown bread.' },
+          { id: 'snd-8', name: 'Classic Chicken Sandwich', price: 339, diet: 'non-veg', desc: 'Prepared with brown bread.' },
+          { id: 'snd-9', name: 'Classic Mushroom Sandwich', price: 309, diet: 'veg', desc: 'Prepared with brown bread.' },
+          { id: 'snd-10', name: 'Paneer Bhurji Sandwich', price: 339, diet: 'veg', desc: 'Prepared with brown bread.' },
+          { id: 'snd-11', name: 'Paneer Tikka Sandwich', price: 269, diet: 'veg', desc: 'Prepared with brown bread.' },
+          { id: 'snd-12', name: 'Peri Peri Chicken Sandwich', price: 359, diet: 'non-veg', desc: 'Prepared with brown bread.' },
+          { id: 'snd-13', name: 'Peri Peri Paneer Sandwich', price: 339, diet: 'veg', desc: 'Prepared with brown bread.' },
+          { id: 'snd-14', name: 'Sausages And Cheese Sandwich', price: 359, diet: 'non-veg', desc: 'Prepared with brown bread.' },
+          { id: 'snd-15', name: 'Spinach Corn & Mushroom Sandwich', price: 339, diet: 'veg', desc: 'Prepared with brown bread.' },
+          { id: 'snd-16', name: 'Tomato Basil & Cheese Sandwich', price: 239, diet: 'veg', desc: 'Prepared with brown bread.' },
+          { id: 'snd-17', name: 'Vegetable Grilled Sandwich', price: 239, diet: 'veg', desc: 'Prepared with brown bread.' }
+        ]
+      },
+      {
+        id: 'burger',
+        name: 'Burger',
+        items: [
+          { id: 'brg-1', name: 'Chicken Cheese Burher', price: 259, diet: 'non-veg' },
+          { id: 'brg-2', name: 'Chicken Sausages Burger', price: 299, diet: 'non-veg' },
+          { id: 'brg-3', name: 'Chicken Tikka Burger', price: 299, diet: 'non-veg' },
+          { id: 'brg-4', name: 'Paneer Tikka Burger', price: 299, diet: 'veg' },
+          { id: 'brg-5', name: 'Peri Peri Paneer Burger', price: 299, diet: 'veg' },
+          { id: 'brg-6', name: 'Veg Cheese Burger', price: 239, diet: 'veg' }
+        ]
+      },
+      {
+        id: 'maggi-mania',
+        name: 'Maggi Mania',
+        items: [
+          { id: 'mag-1', name: 'Chinese Fusion Chicken Maggi', price: 269, diet: 'non-veg' },
+          { id: 'mag-2', name: 'Chinese Fusion Veg Maggi', price: 229, diet: 'veg' },
+          { id: 'mag-3', name: 'Chicken Maggi', price: 239, diet: 'non-veg' },
+          { id: 'mag-4', name: 'Veg Maggi', price: 199, diet: 'veg' },
+          { id: 'mag-5', name: 'Egg Maggi', price: 239, diet: 'non-veg' },
+          { id: 'mag-6', name: 'Extra Egg', price: 29, diet: 'non-veg' },
+          { id: 'mag-7', name: 'Kasol Di Maggi Chicken', price: 269, diet: 'non-veg' },
+          { id: 'mag-8', name: 'Kasol Di Maggi Veg', price: 239, diet: 'veg' },
+          { id: 'mag-9', name: 'Plan Maggi', price: 159, diet: 'veg' },
+          { id: 'mag-10', name: 'Spicy Masala Chicken Maggi', price: 259, diet: 'non-veg' },
+          { id: 'mag-11', name: 'Spicy Masala Veg Maggi', price: 199, diet: 'veg' }
+        ]
+      },
+      {
+        id: 'nachos',
+        name: 'Nachos',
+        items: [
+          { id: 'nac-1', name: 'Chicken Cheesy Nachos', price: 419, diet: 'non-veg' },
+          { id: 'nac-2', name: 'Spicy Kurkure Chaat', price: 199, diet: 'veg' },
+          { id: 'nac-3', name: 'Spicy Tangy Nachos', price: 269, diet: 'veg' },
+          { id: 'nac-4', name: 'Veg Cheesy Nachos', price: 399, diet: 'veg' }
+        ]
+      },
+      {
+        id: 'quick-bites',
+        name: 'Quick Bites',
+        items: [
+          { id: 'qck-1', name: 'Cheese Corn Bite', price: 269, diet: 'veg' },
+          { id: 'qck-2', name: 'Cheese Garlic Bread', price: 279, diet: 'veg' },
+          { id: 'qck-3', name: 'Cheesy Fries', price: 299, diet: 'veg' },
+          { id: 'qck-4', name: 'Chicken Bruchetta', price: 319, diet: 'non-veg' },
+          { id: 'qck-5', name: 'Chicken Cheese Garlic Bread', price: 299, diet: 'non-veg' },
+          { id: 'qck-6', name: 'Chicken Delight Garlic Bread', price: 319, diet: 'non-veg' },
+          { id: 'qck-7', name: 'Chicken Nuggets', price: 299, diet: 'non-veg' },
+          { id: 'qck-8', name: 'Chilli Garlic Fries', price: 239, diet: 'veg' },
+          { id: 'qck-9', name: 'Chilli Cheese Toast', price: 199, diet: 'veg' },
+          { id: 'qck-10', name: 'Classic Chicken Cheese Toast', price: 239, diet: 'non-veg' },
+          { id: 'qck-11', name: 'Crab Lollipop', price: 349, diet: 'non-veg' },
+          { id: 'qck-12', name: 'Creamy Bbq Chicken', price: 299, diet: 'non-veg' },
+          { id: 'qck-13', name: 'Crispy Chicken Strips', price: 399, diet: 'non-veg' },
+          { id: 'qck-14', name: 'Dip', price: 39, diet: 'veg' },
+          { id: 'qck-15', name: 'Extra Garlic Bread', price: 19, diet: 'veg' },
+          { id: 'qck-16', name: 'Extra Spicy Chicken Cheese Toast', price: 269, diet: 'non-veg' },
+          { id: 'qck-17', name: 'Extra Spicy Veg Cheese Toast', price: 239, diet: 'veg' },
+          { id: 'qck-18', name: 'Ferrari Paneer Garlic Bread', price: 319, diet: 'veg' },
+          { id: 'qck-19', name: 'Ferrari Paneer Garlic Bread (O)', price: 319, diet: 'veg' },
+          { id: 'qck-20', name: 'Fish Finger', price: 349, diet: 'non-veg' },
+          { id: 'qck-21', name: 'French Fries', price: 229, diet: 'veg' },
+          { id: 'qck-22', name: 'Garlic Potato Pops', price: 239, diet: 'veg' },
+          { id: 'qck-23', name: 'Grill Bbq Chicken', price: 329, diet: 'non-veg' },
+          { id: 'qck-24', name: 'Hash Brown', price: 199, diet: 'veg' },
+          { id: 'qck-25', name: 'Mushroom Babycorn Cheese Toast', price: 239, diet: 'veg' },
+          { id: 'qck-26', name: 'Mushroom Cheese Garlic Bread', price: 299, diet: 'veg' },
+          { id: 'qck-27', name: 'Peri Peri Chicken Bruschetta', price: 329, diet: 'non-veg' },
+          { id: 'qck-28', name: 'Peri Peri Fries', price: 239, diet: 'veg' },
+          { id: 'qck-29', name: 'Peri Peri Veg Bruschetta', price: 319, diet: 'veg' },
+          { id: 'qck-30', name: 'Potato Wedges', price: 239, diet: 'veg' },
+          { id: 'qck-31', name: 'Stuffed Cheese Mushroom', price: 299, diet: 'veg' },
+          { id: 'qck-32', name: 'Veg Bruchetta', price: 299, diet: 'veg' },
+          { id: 'qck-33', name: 'Veg Finger', price: 269, diet: 'veg' },
+          { id: 'qck-34', name: 'Veggie Chicken Delight Toast', price: 269, diet: 'non-veg' },
+          { id: 'qck-35', name: 'Veggie Delight Garlic Bread', price: 299, diet: 'veg' },
+          { id: 'qck-36', name: 'Veggie Delight Toast', price: 239, diet: 'veg' }
+        ]
+      },
+      {
+        id: 'platter',
+        name: 'Platter',
+        items: [
+          {
+            id: 'plt-1',
+            name: 'Non-Veg Full Platter',
+            price: 639,
+            diet: 'non-veg',
+            desc: 'Chicken Nuggets (4Pieces) | Fish Finger (4Pieces) | Chicken Garlic Bread (2Pieces) Chicken Brushetta (2Pieces) | Finger Licking Chicken Crispy (2Pieces)'
+          },
+          {
+            id: 'plt-2',
+            name: 'Non-Veg Mini Platter',
+            price: 479,
+            diet: 'non-veg',
+            desc: 'Chicken Nuggets (2Pieces) | Fish Finger (2Pieces) | Chicken Garlic Bread (1Pieces) Chicken Brushetta (1Pieces) | Finger Licking Chicken Crispy (1Pieces)'
+          },
+          {
+            id: 'plt-3',
+            name: 'Veg Full Platter',
+            price: 519,
+            diet: 'veg',
+            desc: 'Veg Finger (4Pieces) | Cheese Corn Bite (4Pieces) | Potato Wedges (10Pieces) Cheese Garlic Bread (2Pieces) | Veg Brushetta (2Pieces)'
+          },
+          {
+            id: 'plt-4',
+            name: 'Veg Mini Platter',
+            price: 399,
+            diet: 'veg',
+            desc: 'Veg Finger (2Pieces) | Cheese Corn Bite (2Pieces) | Potato Wedges (5Pieces) Cheese Garlic Bread (1Pieces) | Veg Brushetta (1Pieces)'
+          },
+          { id: 'plt-5', name: 'Chinese Nonveg Full Platter', price: 939, diet: 'non-veg' },
+          { id: 'plt-6', name: 'Chinese Nonveg Mini Platter', price: 639, diet: 'non-veg' },
+          { id: 'plt-7', name: 'Chinese Veg Full Platter', price: 839, diet: 'veg' },
+          { id: 'plt-8', name: 'Chinese Veg Mini Platter', price: 539, diet: 'veg' }
+        ]
+      },
+      {
+        id: 'starters',
+        name: 'Starters',
+        items: [
+          { id: 'str-1', name: 'Chicken 65', price: 399, diet: 'non-veg' },
+          { id: 'str-2', name: 'Chicken Chinese Crispy', price: 469, diet: 'non-veg' },
+          { id: 'str-3', name: 'Chicken Dragon', price: 479, diet: 'non-veg' },
+          { id: 'str-4', name: 'Chicken Hot Garlic', price: 369, diet: 'non-veg' },
+          { id: 'str-5', name: 'Chicken Lollipop', price: 419, diet: 'non-veg' },
+          { id: 'str-6', name: 'Dry Chicken Manchurian', price: 399, diet: 'non-veg' },
+          { id: 'str-7', name: 'Gravy Chicken Manchurian', price: 399, diet: 'non-veg' },
+          { id: 'str-8', name: 'Chicken Salt & Pepper', price: 379, diet: 'non-veg' },
+          { id: 'str-9', name: 'Dry Chicken Schez. Lollipop', price: 469, diet: 'non-veg' },
+          { id: 'str-10', name: 'Chicken Tikka', price: 419, diet: 'non-veg' },
+          { id: 'str-11', name: 'Chicken Tikka Schezw Dry', price: 439, diet: 'non-veg' },
+          { id: 'str-12', name: 'Dry Baby Corn Chilli', price: 299, diet: 'veg' },
+          { id: 'str-13', name: 'Dry Chicken Chilli', price: 369, diet: 'non-veg' },
+          { id: 'str-14', name: 'Dry Chicken Schezwan', price: 299, diet: 'non-veg' },
+          { id: 'str-15', name: 'Dry Mushroom Chilli', price: 349, diet: 'veg' },
+          { id: 'str-16', name: 'Dry Paneer 65', price: 359, diet: 'veg' },
+          { id: 'str-17', name: 'Dry Paneer Chilli', price: 369, diet: 'veg' },
+          { id: 'str-18', name: 'Dry Paneer Manchurian', price: 359, diet: 'veg' },
+          { id: 'str-19', name: 'Dry Veg 65', price: 359, diet: 'veg' },
+          { id: 'str-20', name: 'Dry Veg Chilli', price: 359, diet: 'veg' },
+          { id: 'str-21', name: 'Dry Veg Schezwan', price: 359, diet: 'veg' },
+          { id: 'str-22', name: 'Ginger Chicken Dry', price: 299, diet: 'non-veg' },
+          { id: 'str-23', name: 'Gravy Baby Corn Chilli', price: 329, diet: 'veg' },
+          { id: 'str-24', name: 'Gravy Chicken Chilli', price: 379, diet: 'non-veg' },
+          { id: 'str-25', name: 'Gravy Chicken Schez. Lollipop', price: 479, diet: 'non-veg' },
+          { id: 'str-26', name: 'Gravy Chicken Schezwan', price: 329, diet: 'non-veg' },
+          { id: 'str-27', name: 'Gravy Mushroom Chilli', price: 359, diet: 'veg' },
+          { id: 'str-28', name: 'Gravy Paneer Chilli', price: 379, diet: 'veg' },
+          { id: 'str-29', name: 'Gravy Paneer Hot Garlic', price: 399, diet: 'veg' },
+          { id: 'str-30', name: 'Gravy Paneer Manchurian', price: 359, diet: 'veg' },
+          { id: 'str-31', name: 'Gravy Veg Chilli', price: 359, diet: 'veg' },
+          { id: 'str-32', name: 'Dry Panner Crispy', price: 399, diet: 'veg' },
+          { id: 'str-33', name: 'Dry Paneer Hot Garlic', price: 399, diet: 'veg' },
+          { id: 'str-34', name: 'Paneer Satay', price: 439, diet: 'veg' },
+          { id: 'str-35', name: 'Paneer Tikka', price: 419, diet: 'veg' },
+          { id: 'str-36', name: 'Potato Honey Crispy', price: 349, diet: 'veg' },
+          { id: 'str-37', name: 'Veg Soybean Chilli', price: 359, diet: 'veg' },
+          { id: 'str-38', name: 'Soyabean Chilly', price: 359, diet: 'veg' },
+          { id: 'str-39', name: 'Veg Hot Garlic', price: 359, diet: 'veg' },
+          { id: 'str-40', name: 'Veg Lollipop', price: 349, diet: 'veg' },
+          { id: 'str-41', name: 'Dry Veg Manchurian', price: 329, diet: 'veg' },
+          { id: 'str-42', name: 'Gravy Veg Manchurian', price: 339, diet: 'veg' }
+        ]
+      },
+      {
+        id: 'pizza-vizza',
+        name: 'Pizza Vizza',
+        items: [
+          {
+            id: 'piz-1',
+            name: 'Bbq Chicken Pizza',
+            price: 429,
+            diet: 'non-veg',
+            desc: 'Pizza sauce, cheese, BBQ chicken, onion, mushroom, corn and BBQ sauce drizzle.'
+          },
+          {
+            id: 'piz-2',
+            name: 'Chicken Delight Pizza',
+            price: 329,
+            diet: 'non-veg',
+            desc: 'Pizza sauce, cheese, onion, capsicum and spicy chicken.'
+          },
+          {
+            id: 'piz-3',
+            name: 'Chicken Lover Pizza',
+            price: 429,
+            diet: 'non-veg',
+            desc: 'Pizza sauce, peri peri sprinkled, cheese, chicken tikka, grilled chicken and BBQ chicken.'
+          },
+          {
+            id: 'piz-4',
+            name: 'Exotica Veg Pizza',
+            price: 399,
+            diet: 'veg',
+            desc: 'Pizza sauce, cheese, jalapeno, red & yellow pepper, baby corn and black olives.'
+          },
+          {
+            id: 'piz-5',
+            name: 'Ferrari Paneer Pizza',
+            price: 399,
+            diet: 'veg',
+            desc: 'Makhani sauce, cheese, tandoori paneer, onion, red paprika, capsicum and coriander.'
+          },
+          {
+            id: 'piz-6',
+            name: 'Grilled Chicken Pizza',
+            price: 399,
+            diet: 'non-veg',
+            desc: 'Pizza sauce, cheese, peri peri sauce, grilled chicken, jalapeno, bell pepper and mushroom.'
+          },
+          {
+            id: 'piz-7',
+            name: 'Marghrita Pizza',
+            price: 299,
+            diet: 'veg',
+            desc: 'Pizza sauce cheese'
+          },
+          {
+            id: 'piz-8',
+            name: 'Salsa Mexicano Pizza',
+            price: 349,
+            diet: 'veg',
+            desc: 'Pizza sauce, Mexican salsa sauce, cheese, onion, capsicum, mushroom and black olives.'
+          },
+          {
+            id: 'piz-9',
+            name: 'Tandoori Chicken Pizza',
+            price: 399,
+            diet: 'non-veg',
+            desc: 'Makhani sauce, cheese, onion, tandoori chicken, tandoori masala, green chilli and coriander.'
+          },
+          {
+            id: 'piz-10',
+            name: 'Veggie Crunch Pizza',
+            price: 329,
+            diet: 'veg',
+            desc: 'Pizza sauce, cheese, onion and capsicum.'
+          },
+          {
+            id: 'piz-11',
+            name: 'Veggie Lover Pizza',
+            price: 349,
+            diet: 'veg',
+            desc: 'Pizza sauce, cheese, onion, capsicum, mushroom and American corn.'
+          }
+        ]
+      },
+      {
+        id: 'pasta',
+        name: 'Pasta',
+        items: [
+          {
+            id: 'pst-1',
+            name: 'Chicken Aglio Olio Spaghetti',
+            price: 479,
+            diet: 'non-veg',
+            desc: 'Italian preparation of spaghetti, tossed in olive oil, Italian herbs, chicken and black olives. Served with 2 garlic bread.'
+          },
+          {
+            id: 'pst-2',
+            name: 'Chicken Alfredo Pasta',
+            price: 539,
+            diet: 'non-veg',
+            desc: 'Pasta tossed in creamy white sauce, garnished with Parmesan cheese, basil, black olives and exotic veggies. Served with 2 garlic bread.'
+          },
+          {
+            id: 'pst-3',
+            name: 'Chicken Arrabiata Pasta',
+            price: 539,
+            diet: 'non-veg',
+            desc: 'Pasta tossed in red sauce and Italian herbs, garnished with black olives and chicken. Served with 2 garlic bread.'
+          },
+          {
+            id: 'pst-4',
+            name: 'Chicken Combination Pasta',
+            price: 569,
+            diet: 'non-veg',
+            desc: 'A perfect combination of tangy & creamy sauce in pasta preparation, tossed with exotic veggies garnished with Parmesan cheese, basil and chicken. Served with 2 garlic bread.'
+          },
+          {
+            id: 'pst-5',
+            name: 'Chicken Mac N Cheese',
+            price: 479,
+            diet: 'non-veg',
+            desc: 'Cheesiest macaroni, prepared in creamy sauce with chicken. Served with 2 garlic bread.'
+          },
+          { id: 'pst-6', name: 'Extra Non Veg', price: 49, diet: 'non-veg' },
+          { id: 'pst-7', name: 'Extra Veg', price: 39, diet: 'veg' },
+          {
+            id: 'pst-8',
+            name: 'Veg Aglio Olio Spaghetti',
+            price: 419,
+            diet: 'veg',
+            desc: 'Italian preparation of spaghetti, tossed in olive oil, Italian herbs, exotic veggies and black olives. Served with 2 garlic bread.'
+          },
+          {
+            id: 'pst-9',
+            name: 'Veg Alfredo Pasta',
+            price: 469,
+            diet: 'veg',
+            desc: '(Penne Pasta)Pasta tossed in creamy white sauce, garnished with Parmesan cheese, basil, black olives and exotic veggies. Served with 2 garlic bread.'
+          },
+          {
+            id: 'pst-10',
+            name: 'Veg Arrabiata Pasta',
+            price: 469,
+            diet: 'veg',
+            desc: 'Cheesiest macaroni, prepared in creamy sauce with Italian herbs. Served with 2 garlic bread.'
+          },
+          {
+            id: 'pst-11',
+            name: 'Veg Combination Pasta',
+            price: 519,
+            diet: 'veg',
+            desc: 'A perfect combination of tangy & creamy sauce in pasta preparation, tossed with exotic veggies garnished with Parmesan cheese, basil and black olives. Served with 2 garlic bread.'
+          },
+          {
+            id: 'pst-12',
+            name: 'Veg Mac N Cheese',
+            price: 419,
+            diet: 'veg',
+            desc: 'Cheesiest macaroni pasta, prepared in creamy sauce, with Italian herbs. Served with 2 garlic bread.'
+          }
+        ]
+      },
+      {
+        id: 'chinese-rice-noodles',
+        name: 'Chinese Rice / Noodles',
+        items: [
+          { id: 'chn-1', name: 'Chi Burnt Garlic Noodles', price: 399, diet: 'non-veg' },
+          { id: 'chn-2', name: 'Chi Chilli Garlic Noodles With Gravy', price: 479, diet: 'non-veg' },
+          { id: 'chn-3', name: 'Chi Hong Kong Noodles', price: 399, diet: 'non-veg' },
+          { id: 'chn-4', name: 'Chi Manchurian Noodles With Gravy', price: 439, diet: 'non-veg' },
+          { id: 'chn-5', name: 'Chi Triple Noodles With Gravy', price: 449, diet: 'non-veg' },
+          { id: 'chn-6', name: 'Chi. Chilli Garlic Fried Rice With Gravy', price: 469, diet: 'non-veg' },
+          { id: 'chn-7', name: 'Chi. Manchurian Fried Rice With Gravy', price: 449, diet: 'non-veg' },
+          { id: 'chn-8', name: 'Chicken Burnt Garlic Fried Rice', price: 399, diet: 'non-veg' },
+          { id: 'chn-9', name: 'Chicken Fried Rice', price: 359, diet: 'non-veg' },
+          { id: 'chn-10', name: 'Chicken Hakka Noodles', price: 359, diet: 'non-veg' },
+          { id: 'chn-11', name: 'Chicken Packing Rice', price: 479, diet: 'non-veg' },
+          { id: 'chn-12', name: 'Chicken Schezwan Fried Rice', price: 399, diet: 'non-veg' },
+          { id: 'chn-13', name: 'Chicken Schezwan Noodles', price: 399, diet: 'non-veg' },
+          { id: 'chn-14', name: 'Chicken Triple Fried Rice With Gravy', price: 439, diet: 'non-veg' },
+          { id: 'chn-15', name: 'Egg Fried Rice', price: 329, diet: 'non-veg' },
+          { id: 'chn-16', name: 'Egg Noodles', price: 269, diet: 'non-veg' },
+          { id: 'chn-17', name: 'Hong Kong Noodles', price: 359, diet: 'veg' },
+          { id: 'chn-18', name: 'Mushroom Fried Rice', price: 299, diet: 'veg' },
+          { id: 'chn-19', name: 'Veg Burnt Garlic Fried Rice', price: 359, diet: 'veg' },
+          { id: 'chn-20', name: 'Veg Burnt Garlic Noodles', price: 359, diet: 'veg' },
+          { id: 'chn-21', name: 'Veg Chilli Garlic Fried Rice With Gravy', price: 449, diet: 'veg' },
+          { id: 'chn-22', name: 'Veg Chilli Garlic Noodles With Gravy', price: 449, diet: 'veg' },
+          { id: 'chn-23', name: 'Veg Fried Rice', price: 329, diet: 'veg' },
+          { id: 'chn-24', name: 'Veg Hakka Noodles', price: 329, diet: 'veg' },
+          { id: 'chn-25', name: 'Veg Hong Kong Fried Rice', price: 279, diet: 'veg' },
+          { id: 'chn-26', name: 'Veg Manchurian Fried Rice With Gravy', price: 419, diet: 'veg' },
+          { id: 'chn-27', name: 'Veg Manchurian Noodles With Gravy', price: 399, diet: 'veg' },
+          { id: 'chn-28', name: 'Veg Schezwan Fried Rice', price: 359, diet: 'veg' },
+          { id: 'chn-29', name: 'Veg Schezwan Noodles', price: 359, diet: 'veg' },
+          { id: 'chn-30', name: 'Veg Triple Fried Rice With Gravy', price: 419, diet: 'veg' },
+          { id: 'chn-31', name: 'Veg Triple Noodles With Gravy', price: 419, diet: 'veg' }
+        ]
+      },
+      {
+        id: 'sizzler',
+        name: 'Sizzler',
+        items: [
+          {
+            id: 'siz-1',
+            name: 'Chicken Sizzler',
+            price: 649,
+            diet: 'non-veg',
+            desc: 'Chicken Patty (2 Pieces)+Choice of Fried Rice/Noodles Prepared in Butter+French Fries+Sauted Boiled Veggies+Cheesy American Corn+Sauce/Creamy BBQ/Hot Garlic Pepper'
+          },
+          {
+            id: 'siz-2',
+            name: 'Chicken Tikka Sizzler',
+            price: 699,
+            diet: 'non-veg',
+            desc: 'Exotic Chicken Tikka+Choice of Fried Rice/Noodles Prepared in Butter+French Fries+Sautted Boiled Veggies+Cheesy American Corn+Sauce/Creamy BBQ/Hot Garlic Pepper'
+          },
+          {
+            id: 'siz-3',
+            name: 'Grilled Chicken Sizzler',
+            price: 729,
+            diet: 'non-veg',
+            desc: 'Grilled Chicken+Choice of Fried Rice/Noodles Prepared in Butter+French Fries+Sautted Boiled Veggies+Cheesy American Corn+Chef\'s Special Creamy Makhani Sauce+Sauce/Creamy BBQ/Hot Garlic Pepper'
+          },
+          {
+            id: 'siz-4',
+            name: 'Grilled Cottage Cheese Sizzler Veg',
+            price: 689,
+            diet: 'veg',
+            desc: 'Grilled Cottage Cheese+Choice of Fried Rice/Noodles Prepared in Butter+French Fries+Sautted Boiled Veggies+Cheesy American Corn+Chef\'s Special Creamy Makhani Sauce+Sauce/Creamy BBQ/Hot Garlic Pepper'
+          },
+          { id: 'siz-5', name: 'Paneer Tikka Sizzler', price: 699, diet: 'veg' },
+          {
+            id: 'siz-6',
+            name: 'Veg Sizzler',
+            price: 599,
+            diet: 'veg',
+            desc: 'Veg Patty (2 Pieces)+Choice of Fried Rice/Noodles Prepared in Butter+French Fries+Sautted Boiled Veggies+Cheesy American Corn+Sauce/Creamy BBQ/Hot Garlic Pepper'
+          }
+        ]
+      },
+      {
+        id: 'soup',
+        name: 'Soup',
+        items: [
+          { id: 'sop-1', name: 'Chicken Coriander & Lemon Soup', price: 299, diet: 'non-veg' },
+          { id: 'sop-2', name: 'Chicken Hot & Sour Soup', price: 299, diet: 'non-veg' },
+          { id: 'sop-3', name: 'Chicken Manchow Soup', price: 299, diet: 'non-veg' },
+          { id: 'sop-4', name: 'Chicken Noodle Soup', price: 299, diet: 'non-veg' },
+          { id: 'sop-5', name: 'Chicken Sweet Corn Soup', price: 299, diet: 'non-veg' },
+          { id: 'sop-6', name: 'Hot & Sour Soup', price: 279, diet: 'veg' },
+          { id: 'sop-7', name: 'Mushroom Soup', price: 279, diet: 'veg' },
+          { id: 'sop-8', name: 'Noodle Soup', price: 279, diet: 'veg' },
+          { id: 'sop-9', name: 'Coriander & Lemon', price: 279, diet: 'veg' },
+          { id: 'sop-10', name: 'Manchow Soup', price: 279, diet: 'veg' },
+          { id: 'sop-11', name: 'Sweet Corn Soup', price: 279, diet: 'veg' }
+        ]
+      },
+      {
+        id: 'main-course',
+        name: 'Main Course',
+        items: [
+          { id: 'mnc-1', name: 'Aalu Mattar', price: 319, diet: 'veg' },
+          { id: 'mnc-2', name: 'Butter Chicken', price: 479, diet: 'non-veg' },
+          { id: 'mnc-3', name: 'Chicken Handi', price: 469, diet: 'non-veg' },
+          { id: 'mnc-4', name: 'Chicken Kolhapuri', price: 469, diet: 'non-veg' },
+          { id: 'mnc-5', name: 'Chicken Masala', price: 399, diet: 'non-veg' },
+          { id: 'mnc-6', name: 'Chicken Sukha', price: 399, diet: 'non-veg' },
+          { id: 'mnc-7', name: 'Chicken Tikka Masala', price: 479, diet: 'non-veg' },
+          { id: 'mnc-8', name: 'Dal Fry', price: 299, diet: 'veg' },
+          { id: 'mnc-9', name: 'Dal Tadka', price: 319, diet: 'veg' },
+          { id: 'mnc-10', name: 'Egg Masala', price: 299, diet: 'non-veg' },
+          { id: 'mnc-11', name: 'Mattar Paneer', price: 349, diet: 'veg' },
+          { id: 'mnc-12', name: 'Mix Veg', price: 349, diet: 'veg' },
+          { id: 'mnc-13', name: 'Palak Paneer', price: 399, diet: 'veg' },
+          { id: 'mnc-14', name: 'Paneer Bhurji', price: 399, diet: 'veg' },
+          { id: 'mnc-15', name: 'Paneer Handi', price: 479, diet: 'veg' },
+          { id: 'mnc-16', name: 'Paneer Makhanwala', price: 449, diet: 'veg' },
+          { id: 'mnc-17', name: 'Paneer Tikka Masala', price: 469, diet: 'veg' },
+          { id: 'mnc-18', name: 'Shahi Kaju Paneer', price: 469, diet: 'veg' },
+          { id: 'mnc-19', name: 'Veg Handi', price: 449, diet: 'veg' },
+          { id: 'mnc-20', name: 'Veg Kolhapuri', price: 349, diet: 'veg' },
+          { id: 'mnc-21', name: 'Veg Raita', price: 89, diet: 'veg' },
+          { id: 'mnc-22', name: 'Veg Tawa', price: 349, diet: 'veg' }
+        ]
+      },
+      {
+        id: 'indian-bread',
+        name: 'Indian Bread',
+        items: [
+          { id: 'brd-1', name: 'Butter Chapati', price: 29, diet: 'veg' },
+          { id: 'brd-2', name: 'Butter Laccha Tawa Paratha', price: 69, diet: 'veg' },
+          { id: 'brd-3', name: 'Butter Tawa Paratha', price: 49, diet: 'veg' },
+          { id: 'brd-4', name: 'Chapati', price: 19, diet: 'veg' },
+          { id: 'brd-5', name: 'Egg Extra', price: 29, diet: 'non-veg' },
+          { id: 'brd-6', name: 'Laccha Tawa Paratha', price: 59, diet: 'veg' },
+          { id: 'brd-7', name: 'Tawa Paratha', price: 39, diet: 'veg' }
+        ]
+      },
+      {
+        id: 'rice-biryani',
+        name: 'Rice & Biryani',
+        items: [
+          { id: 'ric-1', name: 'Chicken Biryani', price: 419, diet: 'non-veg' },
+          { id: 'ric-2', name: 'Chicken Dum Biryani', price: 469, diet: 'non-veg' },
+          { id: 'ric-3', name: 'Chicken Tikka Biryani', price: 599, diet: 'non-veg' },
+          { id: 'ric-4', name: 'Dal Khichdi', price: 299, diet: 'veg' },
+          { id: 'ric-5', name: 'Jeera Rice', price: 219, diet: 'veg' },
+          { id: 'ric-6', name: 'Paneer Pulao', price: 319, diet: 'veg' },
+          { id: 'ric-7', name: 'Paneer Tikka Biryan', price: 419, diet: 'veg' },
+          { id: 'ric-8', name: 'Steamed Rice', price: 199, diet: 'veg' },
+          { id: 'ric-9', name: 'Veg Biryani', price: 319, diet: 'veg' },
+          { id: 'ric-10', name: 'Veg Dum Biryani', price: 399, diet: 'veg' },
+          { id: 'ric-11', name: 'Veg Pulao', price: 349, diet: 'veg' }
+        ]
+      },
+      {
+        id: 'hot-coffee',
+        name: 'Hot Coffee',
+        items: [
+          { id: 'hcf-1', name: 'Black Tea', price: 239, diet: 'veg' },
+          { id: 'hcf-2', name: 'Cafe Latte', price: 239, diet: 'veg', desc: '(Serves 1)' },
+          { id: 'hcf-3', name: 'Cafe Mocha', price: 239, diet: 'veg', desc: '(Serves 1)' },
+          { id: 'hcf-4', name: 'Cappuccino', price: 239, diet: 'veg', desc: '(Serves 1)' },
+          { id: 'hcf-5', name: 'Flavoured Cafe Latte', price: 259, diet: 'veg', desc: '(Serves 1)' },
+          { id: 'hcf-6', name: 'Flavoured Cafe Mocha', price: 279, diet: 'veg', desc: '(Serves 1)' },
+          { id: 'hcf-7', name: 'Flavoured Cappuccino', price: 259, diet: 'veg', desc: '(Serves 1)' },
+          { id: 'hcf-8', name: 'Social Addiction', price: 299, diet: 'veg', desc: '(Serves 1)' }
+        ]
+      },
+      {
+        id: 'hot-chocolate',
+        name: 'Hot Chocolate',
+        items: [
+          { id: 'hch-1', name: 'Classic Hot Chocolate', price: 279, diet: 'veg', desc: '(Serves 1)' },
+          { id: 'hch-2', name: 'Nuttela Hot Chocolate', price: 299, diet: 'veg', desc: '(Serves 1)' }
+        ]
+      },
+      {
+        id: 'black-coffee',
+        name: 'Black Coffee',
+        items: [
+          { id: 'bcf-1', name: 'Americano', price: 199, diet: 'veg', desc: '(Serves 1)' },
+          { id: 'bcf-2', name: 'Doppio', price: 149, diet: 'veg', desc: '(Serves 1)' },
+          { id: 'bcf-3', name: 'Iced Americano', price: 199, diet: 'veg', desc: '(Serves 1)' },
+          { id: 'bcf-4', name: 'Irish Coffee', price: 229, diet: 'veg', desc: '(Serves 1)' }
+        ]
+      },
+      {
+        id: 'tea',
+        name: 'Tea',
+        items: [
+          { id: 'tea-1', name: 'Ghar Guti Tea', price: 129, diet: 'veg', desc: '(Serves 1)' },
+          { id: 'tea-2', name: 'Ginger Honey Lemon Tea', price: 149, diet: 'veg', desc: '(Serves 1)' }
+        ]
+      },
+      {
+        id: 'cold-coffee',
+        name: 'Cold Coffee',
+        items: [
+          { id: 'ccf-1', name: 'Chocolate Explosion', price: 339, diet: 'veg' },
+          { id: 'ccf-2', name: 'Classic Cold Coffee', price: 299, diet: 'veg' },
+          { id: 'ccf-3', name: 'Flavoured Cold Coffee', price: 339, diet: 'veg' },
+          { id: 'ccf-4', name: 'Iced Latte', price: 239, diet: 'veg' },
+          { id: 'ccf-5', name: 'Kitkat Fantasy Frappe', price: 359, diet: 'veg' },
+          { id: 'ccf-6', name: 'Oreo Cookie Frappe', price: 359, diet: 'veg' },
+          { id: 'ccf-7', name: 'Walnut Madness Brownie Frappe', price: 359, diet: 'veg' }
+        ]
+      },
+      {
+        id: 'premium-milkshakes',
+        name: 'Premium Milkshakes',
+        items: [
+          { id: 'pmk-1', name: 'Brownie Mochochillo', price: 359, diet: 'veg' },
+          { id: 'pmk-2', name: 'Kitkat Break Milkshake', price: 309, diet: 'veg' },
+          { id: 'pmk-3', name: 'Nutella Fantasy Shake', price: 339, diet: 'veg' },
+          { id: 'pmk-4', name: 'Oreo Milkshake', price: 309, diet: 'veg' }
+        ]
+      },
+      {
+        id: 'milk-shake',
+        name: 'Milk Shake',
+        items: [
+          { id: 'shk-1', name: 'Banana Blossom Milkshake', price: 279, diet: 'veg' },
+          { id: 'shk-2', name: 'Blueberry Blast Milkshake', price: 279, diet: 'veg' },
+          { id: 'shk-3', name: 'Chocolate Milkshake', price: 279, diet: 'veg' },
+          { id: 'shk-4', name: 'Kiwi Green Milkshake', price: 279, diet: 'veg' },
+          { id: 'shk-5', name: 'Mango Madness Milkshake', price: 279, diet: 'veg' },
+          { id: 'shk-6', name: 'Strawberry Punch Milkshake', price: 279, diet: 'veg' }
+        ]
+      },
+      {
+        id: 'virgin-mojito',
+        name: 'Virgin Mojito',
+        items: [
+          { id: 'moj-1', name: 'Classic Mint Mojito', price: 249, diet: 'veg' },
+          { id: 'moj-2', name: 'Coffee Mojito', price: 249, diet: 'veg' },
+          { id: 'moj-3', name: 'Green Apple', price: 249, diet: 'veg' },
+          { id: 'moj-4', name: 'Green Apple Mojito', price: 249, diet: 'veg' },
+          { id: 'moj-5', name: 'Kiwi Mojito', price: 249, diet: 'veg' },
+          { id: 'moj-6', name: 'Mango Mojito', price: 249, diet: 'veg' },
+          { id: 'moj-7', name: 'Peach Mojito', price: 249, diet: 'veg' },
+          { id: 'moj-8', name: 'Watermelon Mojito', price: 249, diet: 'veg' }
+        ]
+      },
+      {
+        id: 'margarita',
+        name: 'Margarita',
+        items: [
+          { id: 'mrg-1', name: 'Kala Khatta', price: 239, diet: 'veg' },
+          { id: 'mrg-2', name: 'Kiwi', price: 239, diet: 'veg' },
+          { id: 'mrg-3', name: 'Strawberry', price: 239, diet: 'veg' },
+          { id: 'mrg-4', name: 'Watermelon', price: 239, diet: 'veg' }
+        ]
+      },
+      {
+        id: 'iced-tea',
+        name: 'Iced Tea',
+        items: [
+          { id: 'ict-1', name: 'Green Apple Iced Tea', price: 239, diet: 'veg' },
+          { id: 'ict-2', name: 'Kala Khatta Iced Tea', price: 239, diet: 'veg' },
+          { id: 'ict-3', name: 'Lemon Iced Tea', price: 239, diet: 'veg' },
+          { id: 'ict-4', name: 'Mango Iced Tea', price: 239, diet: 'veg' },
+          { id: 'ict-5', name: 'Peach Iced Tea', price: 239, diet: 'veg' }
+        ]
+      },
+      {
+        id: 'iced-coolers',
+        name: 'Iced Coolers',
+        items: [
+          { id: 'icr-1', name: 'Green Apple Iced Coolers', price: 229, diet: 'veg' },
+          { id: 'icr-2', name: 'Kala Khatta Iced Coolers', price: 229, diet: 'veg' },
+          { id: 'icr-3', name: 'Kiwi Iced Coolers', price: 229, diet: 'veg' },
+          { id: 'icr-4', name: 'Strawberry Iced Coolers', price: 229, diet: 'veg' },
+          { id: 'icr-5', name: 'Watermelon Iced Coolers', price: 229, diet: 'veg' }
+        ]
+      },
+      {
+        id: 'drinks-beverages',
+        name: 'Drinks (Beverages)',
+        items: [
+          { id: 'bev-1', name: 'Fresh Lime Soda', price: 159, diet: 'veg' },
+          { id: 'bev-2', name: 'Fresh Lime Water', price: 159, diet: 'veg' }
+        ]
+      }
+    ];
+
+    // Flatten lookup map for quick access
+    const ITEM_LOOKUP = {};
+    MENU_CATEGORIES.forEach((cat) => {
+      cat.items.forEach((item) => {
+        ITEM_LOOKUP[item.id] = { ...item, categoryName: cat.name };
+      });
+    });
+
+    // Application State
+    let activeCategory = 'all';
+    let activeDiet = 'all';
+    let searchQuery = '';
+    let orderMode = 'Takeaway';
+    const cart = {}; // { [itemId]: qty }
+
+    // Toast Helper
+    let toastTimeout = null;
+    function showToast(message) {
+      const banner = document.getElementById('toast-banner');
+      const textEl = document.getElementById('toast-text');
+      if (!banner || !textEl) return;
+      textEl.textContent = message;
+      banner.classList.remove('hidden');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        banner.classList.add('hidden');
+      }, 2600);
+    }
+
+    // Dietary Badge HTML
+    function renderDietBadge(diet) {
+      if (diet === 'veg') {
+        return `
+          <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-sageLight text-sage border border-sage/25 text-[11px] font-semibold shrink-0" title="Vegetarian">
+            <span class="w-2 h-2 rounded-xs border border-emerald-700 flex items-center justify-center">
+              <span class="w-1 h-1 rounded-full bg-emerald-700"></span>
+            </span>
+            Veg
+          </span>
+        `;
+      }
+      return `
+        <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-terracotta/10 text-terracotta border border-terracotta/25 text-[11px] font-semibold shrink-0" title="Non-Veg / Egg">
+          <span class="w-2 h-2 rounded-xs border border-terracotta flex items-center justify-center">
+            <span class="w-1 h-1 rounded-full bg-terracotta"></span>
+          </span>
+          Non-Veg
+        </span>
+      `;
+    }
+
+    // Render Category Pills
+    function renderCategoryTabs() {
+      const tabsContainer = document.getElementById('category-tabs');
+      if (!tabsContainer) return;
+
+      const allPill = `
+        <button
+          type="button"
+          data-cat="all"
+          onclick="selectCategory('all')"
+          class="cat-pill px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap transition-all ${
+            activeCategory === 'all'
+              ? 'bg-roast text-cream shadow-xs'
+              : 'bg-white text-bean hover:text-espresso border border-sand'
+          }"
+        >
+          All Categories
+        </button>
+      `;
+
+      const categoryPills = MENU_CATEGORIES.map((cat) => {
+        const isActive = activeCategory === cat.id;
+        return `
+          <button
+            type="button"
+            data-cat="${cat.id}"
+            onclick="selectCategory('${cat.id}')"
+            class="cat-pill px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap transition-all ${
+              isActive
+                ? 'bg-roast text-cream shadow-xs'
+                : 'bg-white text-bean hover:text-espresso border border-sand'
+            }"
+          >
+            ${cat.name}
+          </button>
+        `;
+      }).join('');
+
+      tabsContainer.innerHTML = allPill + categoryPills;
+    }
+
+    function selectCategory(categoryId) {
+      activeCategory = categoryId;
+      renderCategoryTabs();
+      renderMenu();
+    }
+
+    function setDietFilter(diet) {
+      activeDiet = diet;
+      document.querySelectorAll('.diet-btn').forEach((btn) => {
+        const isSelected = btn.dataset.diet === diet;
+        btn.classList.toggle('bg-roast', isSelected);
+        btn.classList.toggle('text-cream', isSelected);
+        btn.classList.toggle('text-bean', !isSelected);
+      });
+      renderMenu();
+    }
+
+    function resetMenuFilters() {
+      activeCategory = 'all';
+      activeDiet = 'all';
+      searchQuery = '';
+      const searchInput = document.getElementById('menu-search');
+      if (searchInput) searchInput.value = '';
+      document.querySelectorAll('.diet-btn').forEach((btn) => {
+        const isSelected = btn.dataset.diet === 'all';
+        btn.classList.toggle('bg-roast', isSelected);
+        btn.classList.toggle('text-cream', isSelected);
+        btn.classList.toggle('text-bean', !isSelected);
+      });
+      renderCategoryTabs();
+      renderMenu();
+    }
+
+    // Render Menu Sections & Cards
+    function renderMenu() {
+      const container = document.getElementById('menu-container');
+      const emptyState = document.getElementById('menu-empty-state');
+      const countLabel = document.getElementById('menu-result-count');
+      const resetBtn = document.getElementById('reset-filters-btn');
+      if (!container || !emptyState) return;
+
+      const normalizedSearch = searchQuery.trim().toLowerCase();
+      let totalMatchedItems = 0;
+      let totalMatchedCategories = 0;
+
+      const htmlParts = [];
+
+      MENU_CATEGORIES.forEach((cat) => {
+        if (activeCategory !== 'all' && cat.id !== activeCategory) return;
+
+        const filteredItems = cat.items.filter((item) => {
+          if (activeDiet === 'veg' && item.diet !== 'veg') return false;
+          if (activeDiet === 'non-veg' && item.diet !== 'non-veg') return false;
+          if (normalizedSearch) {
+            const hay = `${item.name} ${cat.name} ${item.desc || ''}`.toLowerCase();
+            if (!hay.includes(normalizedSearch)) return false;
+          }
+          return true;
+        });
+
+        if (filteredItems.length === 0) return;
+
+        totalMatchedItems += filteredItems.length;
+        totalMatchedCategories += 1;
+
+        const cardsHtml = filteredItems.map((item) => {
+          const qty = cart[item.id] || 0;
+          return `
+            <div class="p-4 rounded-2xl bg-white border border-sand hover:border-bean/40 shadow-2xs flex flex-col justify-between gap-3 transition-all">
+              <div class="space-y-1.5">
+                <div class="flex items-start justify-between gap-2">
+                  <h4 class="font-semibold text-sm sm:text-base text-espresso leading-snug">
+                    ${item.name}
+                  </h4>
+                  ${renderDietBadge(item.diet)}
+                </div>
+                ${item.desc ? `<p class="text-xs text-bean leading-relaxed">${item.desc}</p>` : ''}
+              </div>
+
+              <div class="flex items-center justify-between gap-2 pt-2 border-t border-sand/60">
+                <span class="font-bold text-sm sm:text-base text-espresso">₹${item.price}</span>
+
+                ${
+                  qty === 0
+                    ? `<button
+                        type="button"
+                        onclick="updateCartQty('${item.id}', 1)"
+                        class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-latte hover:bg-terracotta text-espresso hover:text-white border border-sand hover:border-terracotta text-xs font-semibold transition-colors"
+                      >
+                        <span>+ Add</span>
+                      </button>`
+                    : `<div class="inline-flex items-center rounded-xl bg-roast text-cream text-xs font-semibold overflow-hidden">
+                        <button
+                          type="button"
+                          onclick="updateCartQty('${item.id}', -1)"
+                          aria-label="Decrease quantity of ${item.name}"
+                          class="px-2.5 py-1.5 hover:bg-espresso transition-colors"
+                        >−</button>
+                        <span class="px-2 py-1 font-bold">${qty}</span>
+                        <button
+                          type="button"
+                          onclick="updateCartQty('${item.id}', 1)"
+                          aria-label="Increase quantity of ${item.name}"
+                          class="px-2.5 py-1.5 hover:bg-espresso transition-colors"
+                        >+</button>
+                      </div>`
+                }
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        htmlParts.push(`
+          <div id="cat-${cat.id}" class="scroll-mt-32">
+            <div class="flex items-baseline justify-between gap-2 mb-4 pb-2 border-b border-sand">
+              <h3 class="font-display text-xl sm:text-2xl font-bold text-espresso">
+                ${cat.name}
+              </h3>
+              <span class="text-xs font-medium text-bean">${filteredItems.length} ${filteredItems.length === 1 ? 'item' : 'items'}</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-4">
+              ${cardsHtml}
+            </div>
+          </div>
+        `);
+      });
+
+      container.innerHTML = htmlParts.join('');
+
+      const hasFilters = activeCategory !== 'all' || activeDiet !== 'all' || normalizedSearch.length > 0;
+      if (resetBtn) {
+        resetBtn.classList.toggle('hidden', !hasFilters);
+      }
+
+      if (totalMatchedItems === 0) {
+        container.classList.add('hidden');
+        emptyState.classList.remove('hidden');
+        if (countLabel) countLabel.textContent = '0 items matched';
+      } else {
+        container.classList.remove('hidden');
+        emptyState.classList.add('hidden');
+        if (countLabel) {
+          countLabel.textContent = `Showing ${totalMatchedItems} ${totalMatchedItems === 1 ? 'item' : 'items'} across ${totalMatchedCategories} ${totalMatchedCategories === 1 ? 'category' : 'categories'}`;
+        }
+      }
+    }
+
+    // Cart & WhatsApp Order Builder Logic
+    function updateCartQty(itemId, delta) {
+      const item = ITEM_LOOKUP[itemId];
+      if (!item) return;
+
+      const currentQty = cart[itemId] || 0;
+      const nextQty = currentQty + delta;
+
+      if (nextQty <= 0) {
+        delete cart[itemId];
+      } else {
+        cart[itemId] = nextQty;
+        if (delta > 0) {
+          showToast(`Added ${item.name} to WhatsApp order list`);
+        }
+      }
+
+      syncCartUI();
+      renderMenu();
+    }
+
+    function clearCart() {
+      Object.keys(cart).forEach((key) => delete cart[key]);
+      syncCartUI();
+      renderMenu();
+      showToast('Order list cleared');
+    }
+
+    function setOrderMode(mode) {
+      orderMode = mode;
+      document.querySelectorAll('.order-mode-btn').forEach((btn) => {
+        const active = btn.dataset.mode === mode;
+        btn.classList.toggle('bg-roast', active);
+        btn.classList.toggle('text-cream', active);
+        btn.classList.toggle('bg-latte', !active);
+        btn.classList.toggle('text-bean', !active);
+      });
+      updateMessagePreview();
+    }
+
+    function buildWhatsAppMessageText() {
+      const entries = Object.entries(cart);
+      const noteInput = document.getElementById('customer-note');
+      const noteText = noteInput ? noteInput.value.trim() : '';
+
+      const lines = [
+        'Hello TALES OVER BEANS CAFE (Juinagar)!',
+        `Request Type: ${orderMode}`
+      ];
+
+      if (entries.length === 0) {
+        lines.push('');
+        lines.push('Hi, I would like to enquire / place an order.');
+      } else {
+        lines.push('');
+        lines.push('Order Items:');
+        let subtotal = 0;
+        entries.forEach(([itemId, qty]) => {
+          const item = ITEM_LOOKUP[itemId];
+          if (!item) return;
+          const lineTotal = item.price * qty;
+          subtotal += lineTotal;
+          lines.push(`• ${qty}x ${item.name} — ₹${lineTotal}`);
+        });
+        lines.push('');
+        lines.push(`Estimated Subtotal: ₹${subtotal}`);
+      }
+
+      if (noteText) {
+        lines.push(`Note: ${noteText}`);
+      }
+
+      return lines.join('\n');
+    }
+
+    function updateMessagePreview() {
+      const previewEl = document.getElementById('whatsapp-message-preview');
+      if (previewEl) {
+        previewEl.value = buildWhatsAppMessageText();
+      }
+    }
+
+    function syncCartUI() {
+      let totalCount = 0;
+      let subtotal = 0;
+
+      Object.entries(cart).forEach(([itemId, qty]) => {
+        const item = ITEM_LOOKUP[itemId];
+        if (item) {
+          totalCount += qty;
+          subtotal += item.price * qty;
+        }
+      });
+
+      const headerCount = document.getElementById('header-cart-count');
+      const mobileBadge = document.getElementById('mobile-cart-badge');
+      const desktopBadge = document.getElementById('desktop-cart-badge');
+      const mobileTotal = document.getElementById('mobile-cart-total');
+      const desktopTotal = document.getElementById('desktop-cart-total');
+      const drawerSubtotal = document.getElementById('drawer-subtotal');
+
+      if (headerCount) headerCount.textContent = String(totalCount);
+      if (mobileBadge) mobileBadge.textContent = String(totalCount);
+      if (desktopBadge) desktopBadge.textContent = String(totalCount);
+      if (mobileTotal) mobileTotal.textContent = `₹${subtotal}`;
+      if (desktopTotal) desktopTotal.textContent = `₹${subtotal}`;
+      if (drawerSubtotal) drawerSubtotal.textContent = `₹${subtotal}`;
+
+      // Render items inside drawer
+      const listEl = document.getElementById('cart-items-list');
+      if (listEl) {
+        const entries = Object.entries(cart);
+        if (entries.length === 0) {
+          listEl.innerHTML = `
+            <div class="p-5 rounded-2xl bg-white border border-sand text-center space-y-1.5">
+              <p class="font-semibold text-sm text-espresso">Your order list is empty</p>
+              <p class="text-xs text-bean">
+                Tap <strong>+ Add</strong> on any menu item, or edit the message below to send a quick general/table enquiry on WhatsApp.
+              </p>
+            </div>
+          `;
+        } else {
+          listEl.innerHTML = entries.map(([itemId, qty]) => {
+            const item = ITEM_LOOKUP[itemId];
+            if (!item) return '';
+            return `
+              <div class="p-3 rounded-2xl bg-white border border-sand flex items-center justify-between gap-3">
+                <div class="min-w-0">
+                  <p class="font-semibold text-sm text-espresso truncate">${item.name}</p>
+                  <p class="text-xs text-bean">₹${item.price} each · <strong class="text-espresso">₹${item.price * qty}</strong></p>
+                </div>
+                <div class="inline-flex items-center rounded-xl bg-latte border border-sand text-xs font-bold shrink-0">
+                  <button
+                    type="button"
+                    onclick="updateCartQty('${item.id}', -1)"
+                    class="px-2.5 py-1.5 hover:bg-sand text-espresso rounded-l-xl transition-colors"
+                  >−</button>
+                  <span class="px-2 py-1 text-espresso">${qty}</span>
+                  <button
+                    type="button"
+                    onclick="updateCartQty('${item.id}', 1)"
+                    class="px-2.5 py-1.5 hover:bg-sand text-espresso rounded-r-xl transition-colors"
+                  >+</button>
+                </div>
+              </div>
+            `;
+          }).join('');
+        }
+      }
+
+      updateMessagePreview();
+    }
+
+    function openOrderDrawer() {
+      const backdrop = document.getElementById('order-drawer-backdrop');
+      const drawer = document.getElementById('order-drawer');
+      if (backdrop) backdrop.classList.remove('hidden');
+      if (drawer) drawer.classList.remove('translate-x-full');
+      updateMessagePreview();
+    }
+
+    function closeOrderDrawer() {
+      const backdrop = document.getElementById('order-drawer-backdrop');
+      const drawer = document.getElementById('order-drawer');
+      if (backdrop) backdrop.classList.add('hidden');
+      if (drawer) drawer.classList.add('translate-x-full');
+    }
+
+    function sendOrderOnWhatsApp() {
+      const previewEl = document.getElementById('whatsapp-message-preview');
+      const message = previewEl && previewEl.value.trim()
+        ? previewEl.value.trim()
+        : buildWhatsAppMessageText();
+      const url = `https://wa.me/919833535350?text=${encodeURIComponent(message)}`;
+      window.open(url, '_blank', 'noopener,noreferrer');
+    }
+
+    function copyTextToClipboard(text, onSuccess) {
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text).then(onSuccess).catch(() => fallbackCopy(text, onSuccess));
+        } else {
+          fallbackCopy(text, onSuccess);
+        }
+      } catch (err) {
+        fallbackCopy(text, onSuccess);
+      }
+    }
+
+    function fallbackCopy(text, onSuccess) {
+      const tempArea = document.createElement('textarea');
+      tempArea.value = text;
+      tempArea.setAttribute('readonly', '');
+      tempArea.style.position = 'fixed';
+      tempArea.style.left = '-9999px';
+      document.body.appendChild(tempArea);
+      tempArea.select();
+      try {
+        document.execCommand('copy');
+        if (onSuccess) onSuccess();
+      } catch (e) {
+        showToast('Please select and copy the text manually.');
+      }
+      document.body.removeChild(tempArea);
+    }
+
+    function copyOrderMessage() {
+      const previewEl = document.getElementById('whatsapp-message-preview');
+      const labelEl = document.getElementById('copy-msg-label');
+      if (!previewEl) return;
+
+      copyTextToClipboard(previewEl.value, () => {
+        if (labelEl) {
+          const prev = labelEl.textContent;
+          labelEl.textContent = 'Copied!';
+          setTimeout(() => { labelEl.textContent = prev; }, 1800);
+        }
+        showToast('WhatsApp order message copied');
+      });
+    }
+
+    function copyCafeAddress() {
+      const address = 'Shop no.8/9, Vasundhara Heights, Plot-no-5, Sector 11, Juinagar, Navi Mumbai, Maharashtra 400705';
+      const labelEl = document.getElementById('copy-address-label');
+      copyTextToClipboard(address, () => {
+        if (labelEl) {
+          labelEl.textContent = 'Address Copied!';
+          setTimeout(() => { labelEl.textContent = 'Copy Address'; }, 2000);
+        }
+        showToast('Juinagar cafe address copied');
+      });
+    }
+
+    // Initialize on DOM Ready
+    document.addEventListener('DOMContentLoaded', () => {
+      const searchInput = document.getElementById('menu-search');
+      if (searchInput) {
+        searchInput.addEventListener('input', (e) => {
+          searchQuery = e.target.value || '';
+          renderMenu();
+        });
+      }
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeOrderDrawer();
+        }
+      });
+
+      renderCategoryTabs();
+      renderMenu();
+      syncCartUI();
+    });
+  </script>
+</body>
+</html>
